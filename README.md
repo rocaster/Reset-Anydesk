@@ -1,84 +1,49 @@
-Reset AnyDesk (PowerShell)
+# Reset-AnyDesk
 
-A PowerShell script to perform a complete cleanup (reset) of AnyDesk on Windows. It stops active services and processes and removes all program data and configuration folders across all user profiles on the machine.
+A PowerShell script to perform a complete cleanup and reset of AnyDesk on Windows. It stops running services and processes and removes all configuration and data folders across all user profiles on the machine—useful for resetting the AnyDesk ID/alias, clearing corrupted settings, or resolving connection and license issues.
 
-Useful for fixing corrupted configurations, resolving connection/licensing issues, or generating a new clean state (new ID/alias) in AnyDesk.
-
-📥 Download
+## Download
 
 You can download the latest release directly from GitHub:
 
-Download Reset AnyDesk v1.0.0
+**[Download v1.0.0](https://github.com/rocaster/Reset-Anydesk/releases/tag/v1.0.0)**
 
-⚙️ What the script does
+## What It Does
 
-Stops services: Identifies and stops any running service matching AnyDesk*.
+- Stops any running AnyDesk service.
+- Forcefully terminates all remaining AnyDesk processes.
+- Removes the program's data and configuration folders in `C:\ProgramData\AnyDesk` and `AppData\Roaming\AnyDesk` for all users on the computer.
 
-Terminates processes: Forcefully ends all remaining AnyDesk processes.
+## Requirements
 
-Removes files and configurations: Deletes the data folders located at:
+- Windows OS
+- PowerShell running with **Administrator** privileges (`#Requires -RunAsAdministrator`)
 
-%ProgramData%\AnyDesk
+## How to Use
 
-%APPDATA%\AnyDesk (current user)
+1. **Download or save the script:** Download `reset-anydesk.ps1` from the [v1.0.0 release page](https://github.com/rocaster/Reset-Anydesk/releases/tag/v1.0.0), or copy the code into Notepad and save it as `reset-anydesk.ps1` (change the file type to "All Files" so it doesn't save as `.txt`).
+2. **Open PowerShell as Administrator:** Click the Start menu, type `PowerShell`, right-click **Windows PowerShell**, and select **Run as administrator**.
+3. **Navigate to the file's folder** (if necessary), for example:
+   ```powershell
+   cd C:\Path\To\Folder
+   ```
+4. **Run the script:**
+   ```powershell
+   .\reset-anydesk.ps1
+   ```
+   *(If Windows blocks execution due to the script policy, run this first and then execute the script again:)*
+   ```powershell
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+   ```
+5. **Wait for completion:** The terminal will display the stopped services, terminated processes, and deleted folders. When **`Concluído.`** (Done) appears, the process is finished.
+6. **Open AnyDesk again:** When launched, the program will recreate the configuration folders from scratch (and generate a new ID/clean state).
 
-C:\Users\<user>\AppData\Roaming\AnyDesk (all user profiles on the machine, skipping symbolic links / junction points).
+## Warnings
 
-Terminal feedback: Displays the progress of each step and alerts if any folder cannot be removed.
+- This script requires **Administrator** privileges to run.
+- Deleting configuration folders will permanently remove **locally saved contacts, session history, custom settings, and unattended access passwords** for all user profiles on the machine.
+- If PowerShell displays a warning like `"Não consegui apagar..."` (Could not delete...), a file is likely still in use. Restart the computer and run the script again before opening AnyDesk.
 
-📋 Prerequisites
+## License
 
-Operating System: Windows 10 / 11 or Windows Server
-
-PowerShell: Version 5.1 or higher (included with Windows)
-
-Privileges: Must be run as Administrator (#Requires -RunAsAdministrator)
-
-🚀 How to use
-
-Download the script from the Releases page or clone this repository:
-
-git clone https://github.com/rocaster/Reset-Anydesk.git
-cd Reset-Anydesk
-
-
-Open Windows PowerShell as Administrator:
-
-Press Win, type PowerShell, right-click it, and select Run as administrator.
-
-Navigate to the folder containing reset-anydesk.ps1 and run:
-
-.\reset-anydesk.ps1
-
-
-Note on Execution Policy:
-
-If Windows blocks script execution, temporarily allow it for the current session only using the command below, then run the script again:
-
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\reset-anydesk.ps1
-
-
-Wait for the Concluído. message (Done) and open AnyDesk normally. It will recreate the configuration folders from scratch.
-
-⚠️ Important Notice
-
-When running this script, all local AnyDesk data will be erased for all users on the computer, including:
-
-Connection and session history
-
-Locally saved contacts/favorites
-
-Custom settings
-
-Unattended access passwords (if configured)
-
-🛠️ Troubleshooting
-
-Warning "Não consegui apagar <folder>": A file might still be in use by the system or locked by antivirus software. Restart the computer and run the script again before opening AnyDesk.
-
-Permission error: Make sure PowerShell was opened using Run as administrator.
-
-📄 License
-
-This project is free to use. Feel free to use, modify, and distribute it.
+This project is open source.
